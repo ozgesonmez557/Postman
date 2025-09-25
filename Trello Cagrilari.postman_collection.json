@@ -1,0 +1,618 @@
+{
+	"info": {
+		"_postman_id": "8bcc20e1-6a4b-4e38-b892-ba1dacd07065",
+		"name": "Trello Cagrilari",
+		"description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47322403",
+		"_collection_link": "https://ozgesonmez557-710841.postman.co/workspace/Trello-Cagrilari~8570578d-7674-4bf9-866d-d1642c58ab5e/collection/47322403-8bcc20e1-6a4b-4e38-b892-ba1dacd07065?action=share&source=collection_link&creator=47322403"
+	},
+	"item": [
+		{
+			"name": "Trello Pano Olusturma",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"//***Serverdan gelen cevabı json olarak pars ettim ve sonrasında job üzerindeki alanlar için testleri yazdım***",
+							"",
+							"//***2 adet test yazıyorum",
+							"",
+							"// 1. Statü kodu 200 mü?",
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"/*",
+							"let response = pm.response.json();",
+							"console.log(response.name);",
+							"console.log(response.prefs.comments);",
+							"",
+							"//2 değişkenin birbirine eşit olması testi",
+							"//\"to\" yerine \"is\" kullanılabilir",
+							"",
+							"let a =  \"udemy\";",
+							"let b = \"udemy\";",
+							"",
+							"pm.test(\"a esittir b\", function (){",
+							"pm.expect (a).to.eql(b) ;",
+							"",
+							"})",
+							"",
+							"//2 değişkenin birbirine eşit olmaması testi",
+							"",
+							"let c =  \"x\";",
+							"let d = \"y\";",
+							"",
+							"is ",
+							"pm.test(\"c esit değil d\", function (){",
+							"pm.expect (c).is.not.eql(d) ;",
+							"",
+							"})",
+							"*/",
+							"",
+							"// Trello'da tanımlanan name alanı sorgulanan metin ile aynı mı?",
+							"let response = pm.response.json();",
+							"",
+							"pm.test(\"Trello'da tanımlanan değeri kontrol et\", function () {",
+							"    //Response ile gelen isim alanının sorgulanan metin ile aynı olup olmadığını kontrol ediyorum",
+							"    //pm.expect(response.name).is.eql(\"TrelloUdemy\") : İsim alanı statikken(değişmeyen) bu şekilde var olan isim yazılarak kontrol edilebilir",
+							"",
+							"       pm.expect(response.name).is.eql(pm.environment.get(\"PanoAdı\")) // PanoAdı nı dinamik() yaptık, Environment alanında tanımladığımızı get ile aldık",
+							"",
+							"    //Response ile gelen closed alanını kontrol ediyorum",
+							"    pm.expect(response.closed).to.be.false",
+							"})",
+							"",
+							"pm.test(\"Trello HideVotes alanı false olmalı\"), function () {",
+							"    pm.expect(response.prefs.Hidevotes).to.be.false",
+							"}",
+							"",
+							"//Sürekli id değişmemesi için dinamik değişkenler tanımlıyoruz, environment ve global değişkenler tanımlayabiliyoruz",
+							"//ilk değer değişken ismi, ikinci değer değişken alanı olmalı",
+							"",
+							"//sağ üstte environments klasörü seçiliyken değişkenler tanımlanmalı. İlgili Environment klasörü seçili değilken ilgili değişken sayfasına ekleme olmaz",
+							"",
+							"//her değişen deişken alanının panoya kaydedilmesi için response.\"istenilen değer\" şeklinde yazılır. Burada her pano id sinin Environment sayfasına kaydedilmesini istediğim için response.id şeklinde yazdım.",
+							"",
+							"//Aşağıda oluşturduğumuz PanoID değişkenini örneğin liste oluştur çağrı sayfalasayfasına gidip değişkenler alanında {{PanoID}} şeklinde yazabiliriz",
+							"",
+							"pm.environment.set(\"PanoID\", response.id)",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"// statik değer: tanımladığımız değerin her çağrıda aynı olması, değişmemesi\r",
+							"\r",
+							"//aşağıdaki gibi bir test yazdığımızda bu request için isim alanını dinamik bir değişken olarak tanımladık. Parse eklemesiyle istediğimiz metnin yanına her testte yeni bir sayısal değer atanır. Böylece hangi testte ne sonucu alındığı daha net takip edilebilir.\r",
+							"pm.environment.set(\"PanoAdı\" , \"UdemyTrelloPanoTest \" + parseInt(Math.random()*1000));"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/1/boards/?name={{PanoAdı}}&key={{TrelloKey}}&token={{TrelloToken}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"1",
+						"boards",
+						""
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": "{{PanoAdı}}"
+						},
+						{
+							"key": "key",
+							"value": "{{TrelloKey}}"
+						},
+						{
+							"key": "token",
+							"value": "{{TrelloToken}}"
+						}
+					]
+				},
+				"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+			},
+			"response": [
+				{
+					"name": "Trello Pano Olusturma",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseURL}}/1/boards/?name=TrelloUdemy&key={{TrelloKey}}&token={{TrelloToken}}",
+							"host": [
+								"{{baseURL}}"
+							],
+							"path": [
+								"1",
+								"boards",
+								""
+							],
+							"query": [
+								{
+									"key": "name",
+									"value": "TrelloUdemy"
+								},
+								{
+									"key": "key",
+									"value": "{{TrelloKey}}"
+								},
+								{
+									"key": "token",
+									"value": "{{TrelloToken}}"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Date",
+							"value": "Wed, 20 Aug 2025 22:57:33 GMT"
+						},
+						{
+							"key": "Referrer-Policy",
+							"value": "strict-origin-when-cross-origin"
+						},
+						{
+							"key": "X-Dns-Prefetch-Control",
+							"value": "off"
+						},
+						{
+							"key": "X-Download-Options",
+							"value": "noopen"
+						},
+						{
+							"key": "X-Frame-Options",
+							"value": "DENY"
+						},
+						{
+							"key": "X-Permitted-Cross-Domain-Policies",
+							"value": "none"
+						},
+						{
+							"key": "Surrogate-Control",
+							"value": "no-store"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "max-age=0, must-revalidate, no-cache, no-store"
+						},
+						{
+							"key": "Expires",
+							"value": "Thu, 01 Jan 1970 00:00:00"
+						},
+						{
+							"key": "X-Trello-Version",
+							"value": "1.378082.0"
+						},
+						{
+							"key": "X-Trello-Environment",
+							"value": "Production"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Access-Control-Allow-Methods",
+							"value": "GET, PUT, POST, DELETE"
+						},
+						{
+							"key": "Access-Control-Allow-Headers",
+							"value": "Authorization, Accept, Content-Type"
+						},
+						{
+							"key": "Access-Control-Expose-Headers",
+							"value": "x-rate-limit-api-key-interval-ms, x-rate-limit-api-key-max, x-rate-limit-api-key-remaining, x-rate-limit-api-token-interval-ms, x-rate-limit-api-token-max, x-rate-limit-api-token-remaining, retry-after"
+						},
+						{
+							"key": "X-Rate-Limit-Api-Token-Interval-Ms",
+							"value": "10000"
+						},
+						{
+							"key": "X-Rate-Limit-Api-Token-Max",
+							"value": "100"
+						},
+						{
+							"key": "X-Rate-Limit-Api-Token-Remaining",
+							"value": "99"
+						},
+						{
+							"key": "X-Rate-Limit-Db-Query-Time-Interval-Ms",
+							"value": "600000"
+						},
+						{
+							"key": "X-Rate-Limit-Db-Query-Time-Max",
+							"value": "7200000"
+						},
+						{
+							"key": "X-Rate-Limit-Db-Query-Time-Remaining",
+							"value": "7199990"
+						},
+						{
+							"key": "X-Rate-Limit-Api-Key-Interval-Ms",
+							"value": "10000"
+						},
+						{
+							"key": "X-Rate-Limit-Api-Key-Max",
+							"value": "300"
+						},
+						{
+							"key": "X-Rate-Limit-Api-Key-Remaining",
+							"value": "299"
+						},
+						{
+							"key": "X-Rate-Limit-Member-Interval-Ms",
+							"value": "10000"
+						},
+						{
+							"key": "X-Rate-Limit-Member-Max",
+							"value": "375"
+						},
+						{
+							"key": "X-Rate-Limit-Member-Remaining",
+							"value": "374"
+						},
+						{
+							"key": "X-Server-Time",
+							"value": "1755730653981"
+						},
+						{
+							"key": "Server",
+							"value": "AtlassianEdge"
+						},
+						{
+							"key": "X-Content-Type-Options",
+							"value": "nosniff"
+						},
+						{
+							"key": "X-Xss-Protection",
+							"value": "1; mode=block"
+						},
+						{
+							"key": "Atl-Traceid",
+							"value": "06392b045ab8427fa85520fc1929cf88"
+						},
+						{
+							"key": "Atl-Request-Id",
+							"value": "06392b04-5ab8-427f-a855-20fc1929cf88"
+						},
+						{
+							"key": "Strict-Transport-Security",
+							"value": "max-age=63072000; preload"
+						},
+						{
+							"key": "Report-To",
+							"value": "{\"endpoints\": [{\"url\": \"https://dz8aopenkvv6s.cloudfront.net\"}], \"group\": \"endpoint-1\", \"include_subdomains\": true, \"max_age\": 600}"
+						},
+						{
+							"key": "Nel",
+							"value": "{\"failure_fraction\": 0.001, \"include_subdomains\": true, \"max_age\": 600, \"report_to\": \"endpoint-1\"}"
+						},
+						{
+							"key": "Server-Timing",
+							"value": "atl-edge;dur=379,atl-edge-internal;dur=8,atl-edge-upstream;dur=372,atl-edge-pop;desc=\"aws-eu-central-1\""
+						},
+						{
+							"key": "X-Cache",
+							"value": "Miss from cloudfront"
+						},
+						{
+							"key": "Via",
+							"value": "1.1 b2cce02625c5889edc8a318206b8678c.cloudfront.net (CloudFront)"
+						},
+						{
+							"key": "X-Amz-Cf-Pop",
+							"value": "IST52-P2"
+						},
+						{
+							"key": "X-Amz-Cf-Id",
+							"value": "sMOWRfMhqXj4cd3OI3dXLaluiIGRELyhGnVxIGMccfpuv1d_Z3Biwg=="
+						},
+						{
+							"key": "Content-Length",
+							"value": "1680"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": \"68a652ddb25cfb8755e8407c\",\n    \"name\": \"TrelloUdemy\",\n    \"desc\": \"\",\n    \"descData\": null,\n    \"closed\": false,\n    \"idOrganization\": \"6893cefda4f8840b38dcaf03\",\n    \"idEnterprise\": null,\n    \"pinned\": false,\n    \"url\": \"https://trello.com/b/bbD1xa8f/trelloudemy\",\n    \"shortUrl\": \"https://trello.com/b/bbD1xa8f\",\n    \"prefs\": {\n        \"permissionLevel\": \"private\",\n        \"hideVotes\": false,\n        \"voting\": \"disabled\",\n        \"comments\": \"members\",\n        \"invitations\": \"members\",\n        \"selfJoin\": true,\n        \"cardCovers\": true,\n        \"showCompleteStatus\": true,\n        \"cardCounts\": false,\n        \"isTemplate\": false,\n        \"cardAging\": \"regular\",\n        \"calendarFeedEnabled\": false,\n        \"hiddenPluginBoardButtons\": [],\n        \"switcherViews\": [\n            {\n                \"viewType\": \"Board\",\n                \"enabled\": true\n            },\n            {\n                \"viewType\": \"Table\",\n                \"enabled\": true\n            },\n            {\n                \"viewType\": \"Calendar\",\n                \"enabled\": false\n            },\n            {\n                \"viewType\": \"Dashboard\",\n                \"enabled\": false\n            },\n            {\n                \"viewType\": \"Timeline\",\n                \"enabled\": false\n            },\n            {\n                \"viewType\": \"Map\",\n                \"enabled\": false\n            }\n        ],\n        \"autoArchive\": null,\n        \"background\": \"blue\",\n        \"backgroundColor\": \"#0079BF\",\n        \"backgroundDarkColor\": null,\n        \"backgroundImage\": null,\n        \"backgroundDarkImage\": null,\n        \"backgroundImageScaled\": null,\n        \"backgroundTile\": false,\n        \"backgroundBrightness\": \"dark\",\n        \"sharedSourceUrl\": null,\n        \"backgroundBottomColor\": \"#0079BF\",\n        \"backgroundTopColor\": \"#0079BF\",\n        \"canBePublic\": false,\n        \"canBeEnterprise\": false,\n        \"canBeOrg\": false,\n        \"canBePrivate\": false,\n        \"canInvite\": true\n    },\n    \"labelNames\": {\n        \"green\": \"\",\n        \"yellow\": \"\",\n        \"orange\": \"\",\n        \"red\": \"\",\n        \"purple\": \"\",\n        \"blue\": \"\",\n        \"sky\": \"\",\n        \"lime\": \"\",\n        \"pink\": \"\",\n        \"black\": \"\",\n        \"green_dark\": \"\",\n        \"yellow_dark\": \"\",\n        \"orange_dark\": \"\",\n        \"red_dark\": \"\",\n        \"purple_dark\": \"\",\n        \"blue_dark\": \"\",\n        \"sky_dark\": \"\",\n        \"lime_dark\": \"\",\n        \"pink_dark\": \"\",\n        \"black_dark\": \"\",\n        \"green_light\": \"\",\n        \"yellow_light\": \"\",\n        \"orange_light\": \"\",\n        \"red_light\": \"\",\n        \"purple_light\": \"\",\n        \"blue_light\": \"\",\n        \"sky_light\": \"\",\n        \"lime_light\": \"\",\n        \"pink_light\": \"\",\n        \"black_light\": \"\"\n    },\n    \"limits\": {}\n}"
+				}
+			]
+		},
+		{
+			"name": "TrelloListeOlusturma",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"//ListID Environment değişkenini testte her gelen id panoya kaydedilsin diye aşağıdaki kodu yazıyoruz\r",
+							"\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"let response = pm.response.json();\r",
+							"\r",
+							"pm.environment.set(\"ListID\", response.id)"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "https://api.trello.com/1/lists?name=UdemyTesting&idBoard={{PanoID}}&key={{TrelloKey}}&token={{TrelloToken}}",
+					"protocol": "https",
+					"host": [
+						"api",
+						"trello",
+						"com"
+					],
+					"path": [
+						"1",
+						"lists"
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": "UdemyTesting"
+						},
+						{
+							"key": "idBoard",
+							"value": "{{PanoID}}"
+						},
+						{
+							"key": "key",
+							"value": "{{TrelloKey}}"
+						},
+						{
+							"key": "token",
+							"value": "{{TrelloToken}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TrelloKartOluştur",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"//Kartid Environment değişkenini testte her gelen id panoya kaydedilsin diye aşağıdaki kodu yazıyoruz\r",
+							"\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"let response = pm.response.json();\r",
+							"\r",
+							"pm.environment.set(\"Kartid\", response.id)"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{baseURL}}/1/cards?idList={{ListID}}&key={{TrelloKey}}&token={{TrelloToken}}&name=GuncellemeDeneme",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"1",
+						"cards"
+					],
+					"query": [
+						{
+							"key": "idList",
+							"value": "{{ListID}}"
+						},
+						{
+							"key": "key",
+							"value": "{{TrelloKey}}"
+						},
+						{
+							"key": "token",
+							"value": "{{TrelloToken}}"
+						},
+						{
+							"key": "name",
+							"value": "GuncellemeDeneme"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TrelloKartGuncelleme",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Statu kodu 200 donmeli\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{baseURL}}/1/cards/:id?key={{TrelloKey}}&token={{TrelloToken}}&name=panoguncellendi",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"1",
+						"cards",
+						":id"
+					],
+					"query": [
+						{
+							"key": "key",
+							"value": "{{TrelloKey}}"
+						},
+						{
+							"key": "token",
+							"value": "{{TrelloToken}}"
+						},
+						{
+							"key": "name",
+							"value": "panoguncellendi"
+						}
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "{{Kartid}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TrelloKartSilme",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Statu kodu 200 donmeli\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/1/cards/:id?key={{TrelloKey}}&token={{TrelloToken}}",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"1",
+						"cards",
+						":id"
+					],
+					"query": [
+						{
+							"key": "key",
+							"value": "{{TrelloKey}}"
+						},
+						{
+							"key": "token",
+							"value": "{{TrelloToken}}"
+						}
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "{{Kartid}}"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "https://api.trello.com",
+			"type": "default"
+		},
+		{
+			"key": "TrelloKey",
+			"value": "7d4743bfc9f1930bd3ba92d201edfeea",
+			"type": "string"
+		},
+		{
+			"key": "TrelloToken",
+			"value": "ATTA0f8f612d84c4f4e449bbc46165f4fd8d25aefd075da9f1e6d2e213c99d75299eA732824D",
+			"type": "string"
+		}
+	]
+}

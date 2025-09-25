@@ -1,0 +1,75 @@
+{
+	"info": {
+		"_postman_id": "c3845db5-56f3-41d6-ac69-9a0a8436a440",
+		"name": "Nasa Arayuz Cagrilari",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47322403",
+		"_collection_link": "https://ozgesonmez557-710841.postman.co/workspace/Nasa-Arayuz-Cagrilari~577ab249-0cb7-4bfa-9000-4ad3adde0d1e/collection/47322403-c3845db5-56f3-41d6-ac69-9a0a8436a440?action=share&source=collection_link&creator=47322403"
+	},
+	"item": [
+		{
+			"name": "nasaarayuzcagrisi-APOD",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.nasa.gov/planetary/apod?api_key=xKe2PZuEd3XzQjylxGtKajfdaMccl2Pvit0e9Rlt",
+					"protocol": "https",
+					"host": [
+						"api",
+						"nasa",
+						"gov"
+					],
+					"path": [
+						"planetary",
+						"apod"
+					],
+					"query": [
+						{
+							"key": "api_key",
+							"value": "xKe2PZuEd3XzQjylxGtKajfdaMccl2Pvit0e9Rlt"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "nasaarayuzcagrisi-Asteroids - NeoWs",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://api.nasa.gov/neo/rest/v1/feed?start_date=2015-09-07&end_date=2015-09-07&api_key=xKe2PZuEd3XzQjylxGtKajfdaMccl2Pvit0e9Rlt",
+					"protocol": "https",
+					"host": [
+						"api",
+						"nasa",
+						"gov"
+					],
+					"path": [
+						"neo",
+						"rest",
+						"v1",
+						"feed"
+					],
+					"query": [
+						{
+							"key": "start_date",
+							"value": "2015-09-07"
+						},
+						{
+							"key": "end_date",
+							"value": "2015-09-07"
+						},
+						{
+							"key": "api_key",
+							"value": "xKe2PZuEd3XzQjylxGtKajfdaMccl2Pvit0e9Rlt"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
